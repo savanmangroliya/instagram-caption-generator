@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaCaption AI - Smart Instagram Caption Generator</title>
+    <meta name="description" content="Generate perfect, mood-based AI captions and hashtags for your Instagram photos.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode">
+        <i class="fa-solid fa-sun" id="themeIcon"></i>
+    </button>
+
+    <div class="background-animation"></div>
+
+    <main class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-brands fa-instagram"></i>
+                <h1>CaptionAI</h1>
+            </div>
+            <p class="subtitle">Generate the perfect vibe for your photos.</p>
+        </header>
+
+        <div class="split-layout">
+            <!-- Left: Image Preview -->
+            <section class="image-section">
+                <div class="upload-container" id="uploadContainer">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>Click to upload a photo</p>
+                        <span>(Optional, for preview)</span>
+                    </div>
+                    <img id="imagePreview" class="hidden" alt="Your uploaded photo preview">
+                    <button id="removeImage" class="hidden" aria-label="Remove Image"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+            </section>
+
+            <!-- Right: Controls -->
+            <section class="controls-section">
+                <div class="control-group">
+                    <label>Select Mood</label>
+                    <div class="chips-container" id="moodSelector">
+                        <button class="chip active" data-value="Happy"><i class="fa-regular fa-face-smile"></i>
+                            Happy</button>
+                        <button class="chip" data-value="Savage"><i class="fa-solid fa-fire"></i> Savage</button>
+                        <button class="chip" data-value="Funny"><i class="fa-regular fa-face-laugh-squint"></i>
+                            Funny</button>
+                        <button class="chip" data-value="Deep"><i class="fa-solid fa-moon"></i> Deep</button>
+                        <button class="chip" data-value="Aesthetic"><i class="fa-solid fa-sparkles"></i>
+                            Aesthetic</button>
+                        <button class="chip" data-value="Sad"><i class="fa-regular fa-face-frown"></i> Sad</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Category</label>
+                    <div class="select-wrapper">
+                        <select id="categorySelector">
+                            <option value="Selfie">Selfie / Portrait</option>
+                            <option value="Friends">Friends / Group</option>
+                            <option value="Travel">Travel / Nature</option>
+                            <option value="Food">Food / Cafe</option>
+                            <option value="Fitness">Fitness / Gym</option>
+                            <option value="OOTD">Fashion / OOTD</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Tone Style</label>
+                    <div class="slider-container">
+                        <span>Short & Punchy</span>
+                        <input type="range" id="lengthSlider" min="1" max="3" value="2">
+                        <span>Storytelling</span>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="generate-btn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI Captions
+                </button>
+            </section>
+        </div>
+
+        <!-- Output Section -->
+        <section class="output-section hidden" id="outputSection">
+            <h2><i class="fa-solid fa-bolt"></i> Your Captions</h2>
+            <div class="caption-cards" id="captionCards">
+                <!-- Caption Cards will be injected here via JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
